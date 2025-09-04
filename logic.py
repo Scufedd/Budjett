@@ -42,6 +42,20 @@ def createTransactions(transactions, sampleValues):
         currentTransaction = transactions[i]
         print(currentTransaction.getName(), currentTransaction.getAmount(), currentTransaction.getType())
         
+def calculateBalance(transactions, sampleCarry):
+    balance = 0.00
+    for i in range (0, len(transactions)):
+        currentTransaction = transactions[i]
+        if currentTransaction.getType() == 'OUT':
+            print("subtracting ", currentTransaction.getAmount())
+            balance -= currentTransaction.getAmount()
+        elif currentTransaction.getType() == 'IN':
+            print("adding ", currentTransaction.getAmount())
+            balance += currentTransaction.getAmount()
+
+    return balance
+
 createTransactions(transactions, sampleValues)
+print(calculateBalance(transactions, sampleCarry))
 
     
