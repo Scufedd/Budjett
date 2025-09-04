@@ -11,35 +11,36 @@ class Balance():
         
 class Transaction ():
     
-    def __init__(self):
-        self.transactionName = 'DEFAULT'
-        self.transactionAmount = 0.00
-        self.transactionType = 'DEFAULT'
-    
-    def createTransaction(self, nameIn, amountIn, typeIn):
+    def __init__(self, nameIn, amountIn, typeIn):
         self.transactionName = nameIn
         self.transactionAmount = amountIn
         self.transactionType = typeIn
     
     def getName(self):
-        print(self.transactionName)
+        return(self.transactionName)
         
     def getAmount(self):
-        print(self.transactionAmount)
+        return(self.transactionAmount)
+        
+    def getType(self):
+        return(self.transactionType)
+        
 
-sampleOut = [6.50, 6.50, 8.50, 41.35, 6.10, 6.10]
-sampleIn = [315.66]
+sampleValues = [[6.50,'OUT'], [6.50,'OUT'], [8.50,'OUT'], [41.35,'OUT'], [6.10,'OUT'], [6.10,'OUT'], [315.66,'IN']]
 sampleCarry = [99.99] 
 
 transactions = []
 
-for i in range(0, len(sampleOut)):
-    transaction = Transaction()
-    transaction.createTransaction('sampleName',sampleOut[i], 'sampleType')
-    transactions.append(transaction)
+def createTransactions(transactions, sampleValues):
+    
+    for i in range(0, len(sampleValues)):
+        transaction = Transaction('sampleName', sampleValues[i][0], sampleValues[i][1])
+        transactions.append(transaction)
 
-for i in range(0, len(transactions)-1):
-    currentTransaction = transactions[i]
-    currentTransaction.getName()
-    currentTransaction.getAmount()
+    for i in range(0, len(transactions)-1):
+        currentTransaction = transactions[i]
+        print(currentTransaction.getName(), currentTransaction.getAmount(), currentTransaction.getType())
+        
+createTransactions(transactions, sampleValues)
+
     
