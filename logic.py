@@ -26,7 +26,8 @@ class Transaction ():
         return(self.transactionType)
         
 
-sampleValues = [[6.50,'OUT'], [6.50,'OUT'], [8.50,'OUT'], [41.35,'OUT'], [6.10,'OUT'], [6.10,'OUT'], [315.66,'IN']]
+sampleValues = [['Train Ticket', 6.50,'OUT'], ['Train Ticket', 6.50,'OUT'], ['Meal', 8.50,'OUT'], 
+                ['Coffee', 41.35,'OUT'], ['Shoes', 6.10,'OUT'], ['Bus pass', 6.10,'OUT'], ['Dividends', 315.66,'IN']]
 sampleCarry = [99.99] 
 
 transactions = []
@@ -34,10 +35,10 @@ transactions = []
 def createTransactions(transactions, sampleValues):
     
     for i in range(0, len(sampleValues)):
-        transaction = Transaction('sampleName', sampleValues[i][0], sampleValues[i][1])
+        transaction = Transaction(sampleValues[i][0], sampleValues[i][1], sampleValues[i][2])
         transactions.append(transaction)
 
-    for i in range(0, len(transactions)-1):
+    for i in range(0, len(transactions)):
         currentTransaction = transactions[i]
         print(currentTransaction.getName(), currentTransaction.getAmount(), currentTransaction.getType())
         
